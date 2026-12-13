@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贴线向外加粗的不等宽圆角边框 · 通用描述卡</title>
+<style>
+:root{
+  --paper:#F4F1EA; --panel:#EDE8DD; --ink:#241F1A; --muted:#7C7469;
+  --line:#D5CDBE; --rust:#B55236; --sage:#5F7361;
+  --serif:"Palatino Linotype","Iowan Old Style","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  background-image:radial-gradient(circle at 1px 1px, rgba(36,31,26,.07) 1px, transparent 0);
+  background-size:26px 26px;}
+.wrap{max-width:1080px;margin:0 auto;padding:52px 40px 90px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--rust);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,52px);line-height:1.12;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--rust)}
+.lede{max-width:820px;font-size:15px;line-height:1.9;color:#4A433B;margin:0}
+.rule{height:1px;background:var(--line);margin:30px 0}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--serif);font-size:23px;margin:0;font-weight:600}
+.sec-head small{font-size:12px;color:var(--muted)}
+.figure{background:var(--panel);border:1px solid var(--line);padding:8px}
+.figure svg{display:block;width:100%;height:auto}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:9px 0 0}
+table{width:100%;border-collapse:collapse;background:#F9F7F2;border:1px solid var(--line);font-size:13px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+th{font-family:var(--serif);font-weight:600;color:var(--rust);width:22%;background:#F3EFE6}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.code{position:relative;background:#F9F7F2;border:1px solid var(--line);border-left:3px solid var(--rust);padding:18px 18px 18px 20px;margin-bottom:14px}
+.code pre{margin:0;font-family:var(--sans);font-size:13.5px;line-height:1.9;white-space:pre-wrap;color:#332E28;padding-right:70px}
+.copy{position:absolute;top:12px;right:12px;border:1px solid var(--line);background:#EFEAE0;color:var(--rust);
+  font-family:var(--sans);font-size:11px;letter-spacing:.08em;padding:5px 10px;cursor:pointer;border-radius:2px}
+.copy:hover{background:#E4DCD0}
+.copy.done{color:var(--sage);border-color:var(--sage)}
+.bad{border-left-color:var(--bad,#A23B2A)}
+ul{margin:0;padding-left:22px;font-size:13.5px;line-height:1.95;color:#4A433B}
+.pending{border-left:3px solid var(--sage);padding:2px 0 2px 20px;font-size:13.5px;line-height:1.9;color:#4A433B}
+@media(max-width:760px){.wrap{padding:34px 18px 70px}table,th,td{display:block;width:100%}th{padding-bottom:4px}td{padding-top:4px;border-bottom:1px solid var(--line)}.code pre{padding-right:0}.copy{position:static;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Design vocabulary / 通用描述卡</div>
+  <h1>贴线向外加粗的<em>不等宽</em>圆角边框</h1>
+  <p class="lede">行业里没有一个单独的专名。最稳的说法是把三组词叠起来说：独立描边 + 外侧描边 + 转角收口（渐收相切）。下面给了中英双语的一句话版本、详细规格和排除项，可以直接复制给产品经理或另一个 AI。</p>
+  <div class="rule"></div>
+
+  <section>
+    <div class="sec-head"><h2>先对图</h2><small>这就是下面文字描述的效果（T=12 示例）</small></div>
+    <div class="figure" id="fig"></div>
+    <p class="note">R=38，细线 2px，粗边 T=12px。粗边贴原线向外长；左下角与原圆角同心；左上/右下外沿平滑渐收，在内框圆角与细线的交点处相切合拢，没有折角。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>行业叫法</h2><small>没有单独专名，用组合词</small></div>
+    <table>
+      <tr><th>中文说法</th><td>不等宽圆角边框 / 独立描边（分边描边）/ 外侧加粗描边 / 单侧加粗边框 / 转角渐收相切</td></tr>
+      <tr><th>英文说法</th><td>individual stroke weights · per-side stroke · asymmetric border · outset stroke · weighted border · tangent corner transition</td></tr>
+      <tr><th>工具里对应</th><td>Figma「独立描边 Independent strokes → 自定义 Custom」可分别设上/右/下/左四边粗细；CSS 用 border-left-width / border-bottom-width 配合 border-radius</td></tr>
+      <tr><th>别用这个词</th><td>Side-tab accent border（单侧彩色粗条）是常见 AI 设计套路，跟这个贴线加粗不是一回事</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>一句话 · 中文</h2><small>给产品经理 / 设计师</small></div>
+    <div class="code"><button class="copy" data-target="cn">复制</button><pre id="cn">一个圆角矩形细线框，上边和右边保持细线；左边和下边的描边贴着原线单侧向外加粗，不是在框外另做一个框。左下角沿内框圆角同心向外加厚、间距恒定；左上和右下不做切平倒角，粗边外沿一路平滑渐收，正好在内框圆角与细线相交的那个点上与线相切合拢，不越线，也不留折角。</pre></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>一句话 · 英文</h2><small>给 AI 智能体</small></div>
+    <div class="code"><button class="copy" data-target="en">复制</button><pre id="en">A rounded-rectangle outline with individual stroke weights: top and right stay thin; left and bottom are thicker outset strokes aligned to the original line, not a detached outer frame. The bottom-left corner is a concentric offset of the inner radius, keeping constant spacing. At the top-left and bottom-right, the thick stroke does not get trimmed with a chamfer; instead its outer edge tapers smoothly and joins the thin line tangentially at the exact point where the inner rounded corner meets that line — never crossing the line and leaving no corner angle.</pre></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>详细规格</h2><small>和效果图一起发，AI 更容易复现</small></div>
+    <div class="code"><button class="copy" data-target="spec">复制</button><pre id="spec">圆角半径 R；细线 2px；粗边厚度 T。粗边内边与细框线重合，外沿只朝左和朝下偏移 T。
+左下角：内弧半径 R、外弧半径 R+T，同一圆心。
+左上收口：粗边外沿从左侧外沿 (X−T, Y+R) 起，用一条三次贝塞尔曲线平滑渐收，终点就是内框圆角与上边线的切点 (X+R, Y)，并在该点与上边线相切。
+右下同理：从下侧外沿 (X+W−R, Y+H+T) 渐收至内框圆角与右边线的切点 (X+W, Y+H−R)，在终点与右边线相切。
+约束：整条收口曲线必须待在两条延长线内侧——不越到上边线之上、不越到左边外沿之左；不得先切平再倒角，不得形成平口与折角。
+示例数值：R=38、T=12；贝塞尔控制点取 k=0.5523 的圆弧近似比例。
+关键点：收口终点不是「外弧撞上上边线的位置」，而是「内框圆角与上边线相交的位置」。</pre></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>排除项</h2><small>防止对方跑偏</small></div>
+    <div class="code bad"><pre>不要四边等宽的完整外框；不要与内框留缝的悬空描边；不要把粗边外沿先切平再倒角留下折角；不要让粗边沿左上角圆角绕出去越过上边线；不要把左侧粗条当成整体色块填充；不要渐变描边、不要阴影、不要双线空心描边。</pre></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>待你拍板</h2><small>填进上面的规格句再对外发</small></div>
+    <div class="pending">
+      <ul>
+        <li>厚度最终选 8 / 12 / 18 哪个（或自报一个数）</li>
+        <li>粗边与细框是否同色</li>
+        <li>这份是通用设计描述，不是某个厂商的官方术语；对外沟通时按你自己的习惯改语气</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+/* 与确认稿 v3 完全相同的几何 */
+function attachedPath(X,Y,W,H,R,T){
+  const RIGHT=X+W, BOTTOM=Y+H, k=0.5523, ro=R+T;
+  return `M ${X+R} ${Y}
+    A ${R} ${R} 0 0 0 ${X} ${Y+R}
+    L ${X} ${BOTTOM-R}
+    A ${R} ${R} 0 0 0 ${X+R} ${BOTTOM}
+    L ${RIGHT-R} ${BOTTOM}
+    A ${R} ${R} 0 0 0 ${RIGHT} ${BOTTOM-R}
+    C ${RIGHT} ${(BOTTOM-R)+k*ro} ${RIGHT-R+k*R} ${BOTTOM+T} ${RIGHT-R} ${BOTTOM+T}
+    L ${X+R} ${BOTTOM+T}
+    A ${ro} ${ro} 0 0 1 ${X-T} ${BOTTOM-R}
+    L ${X-T} ${Y+R}
+    C ${X-T} ${Y+R-k*R} ${X+R-k*ro} ${Y} ${X+R} ${Y}
+    Z`;
+}
+function framePath(X,Y,W,H,R){
+  const RIGHT=X+W, BOTTOM=Y+H;
+  return `M ${X+R} ${Y} H ${RIGHT-R} A ${R} ${R} 0 0 1 ${RIGHT} ${Y+R} V ${BOTTOM-R} A ${R} ${R} 0 0 1 ${RIGHT-R} ${BOTTOM} H ${X+R} A ${R} ${R} 0 0 1 ${X} ${BOTTOM-R} V ${Y+R} A ${R} ${R} 0 0 1 ${X+R} ${Y} Z`;
+}
+const X=100,Y=80,W=440,H=260,R=38,T=12;
+document.getElementById('fig').innerHTML = `
+<svg viewBox="30 30 610 400" role="img" aria-label="贴线向外加粗的不等宽圆角边框">
+  <rect x="-100" y="-100" width="900" height="700" fill="#EDE8DD"/>
+  <path d="${attachedPath(X,Y,W,H,R,T)}" fill="#B55236"/>
+  <path d="${framePath(X,Y,W,H,R)}" fill="none" stroke="#241F1A" stroke-width="2"/>
+  <g stroke="#8C8378" stroke-width="1" stroke-dasharray="6 6">
+    <line x1="40" y1="${Y}" x2="600" y2="${Y}"/>
+    <line x1="${X-T}" y1="40" x2="${X-T}" y2="380"/>
+    <line x1="40" y1="${Y+H+T}" x2="600" y2="${Y+H+T}"/>
+    <line x1="${X+W}" y1="40" x2="${X+W}" y2="380"/>
+  </g>
+  <g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+    <circle cx="${X+18}" cy="${Y-30}" r="11" fill="#B55236"/><text x="${X+18}" y="${Y-26}" fill="#fff">①</text>
+    <circle cx="${X+R+22}" cy="${Y+H+T+30}" r="11" fill="#B55236"/><text x="${X+R+22}" y="${Y+H+T+34}" fill="#fff">②</text>
+    <circle cx="${X+W-26}" cy="${Y+H+T+30}" r="11" fill="#B55236"/><text x="${X+W-26}" y="${Y+H+T+34}" fill="#fff">③</text>
+  </g>
+</svg>`;
+
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.dataset.target);
+    var text = el.innerText;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(btn); }).catch(function(){ fallback(text, btn); });
+    }else{ fallback(text, btn); }
+  });
+});
+function done(btn){ btn.textContent='已复制'; btn.classList.add('done'); setTimeout(function(){btn.textContent='复制';btn.classList.remove('done');},1600); }
+function fallback(text,btn){
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand('copy');done(btn);}catch(e){btn.textContent='请手动复制';}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修正版 · 贴着原线向外加粗</title>
+<style>
+:root{
+  --paper:#F4F1EA; --panel:#EDE8DD; --ink:#241F1A; --muted:#7C7469;
+  --line:#D5CDBE; --rust:#B55236; --bad:#A23B2A;
+  --serif:"Palatino Linotype","Iowan Old Style","Songti SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  background-image:radial-gradient(circle at 1px 1px, rgba(36,31,26,.07) 1px, transparent 0);
+  background-size:26px 26px;}
+.wrap{max-width:1180px;margin:0 auto;padding:52px 40px 90px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--rust);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,54px);line-height:1.1;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--rust)}
+.lede{max-width:850px;font-size:15px;line-height:1.9;color:#4A433B;margin:0}
+.rule{height:1px;background:var(--line);margin:30px 0}
+.hero{display:grid;grid-template-columns:1.55fr .85fr;gap:22px;align-items:start}
+.figure{background:var(--panel);border:1px solid var(--line);padding:8px}
+.figure svg{display:block;width:100%;height:auto}
+.cap{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:10px}
+.bad{border-color:#D9C3B9}
+.bad .cap{color:var(--bad)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:#F9F7F2;margin-top:26px}
+.rules div{padding:18px 20px;border-right:1px solid var(--line)}
+.rules div:last-child{border-right:0}
+.rules b{display:block;font-family:var(--serif);font-size:13px;color:var(--rust);margin-bottom:7px;letter-spacing:.06em}
+.rules span{font-size:13px;line-height:1.75;color:#4A433B}
+section{margin-top:42px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--serif);font-size:23px;margin:0;font-weight:600}
+.sec-head small{font-size:12px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#F9F7F2;border:1px solid var(--line);padding:14px}
+.card .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:700}
+.card h3{font-family:var(--serif);font-size:17px;margin:6px 0 9px}
+.card p{font-size:12.5px;line-height:1.7;color:#514A41;margin:9px 0 0}
+.zooms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.zooms figure{margin:0}
+.zooms .figure{padding:4px}
+.zooms figcaption{font-size:10.5px;color:var(--muted);margin-top:4px}
+.questions{border-left:3px solid var(--rust);padding:2px 0 2px 22px;margin-top:44px;font-size:14px;line-height:1.95}
+.questions b{font-family:var(--serif);font-size:17px}
+.questions ol{margin:10px 0 0;padding-left:22px;color:#4A433B}
+@media(max-width:900px){.hero,.grid3{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.rules div{border-right:0;border-bottom:1px solid var(--line)}.wrap{padding:34px 18px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Frame study / 04 · 修正稿</div>
+  <h1>贴着原线，<em>向外</em>加粗</h1>
+  <p class="lede">这次没有另做一条外框：粗边的内边就是原来那条黑线，只往左、往下单侧长出来，所以左边厚、上面薄，正好是你说的不等宽。左下角跟着原框圆角一起同心往外长。左上、右下被细线切平，切口外角按你的规矩倒掉，不越线。</p>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <div>
+      <div class="figure" id="heroFig"></div>
+      <p class="cap">橙色内边完全压在原线上（不是悬空）；左侧向外长 12px、下侧向外长 12px；左上、右下被细线切平后倒了外角。</p>
+    </div>
+    <div>
+      <div class="figure bad" id="badFig"></div>
+      <p class="cap">上一版错在这里：粗边和原线之间留了一道缝，等于在外面又套了一个框。</p>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div><b>① 左上</b><span>粗边贴原线往外长，绕过圆角后被上边线切平，切口外角倒掉，弧不越过上边线、也不越过左边外沿。</span></div>
+    <div><b>② 左下</b><span>与内框圆角同心，等于沿着原圆角整体往外加厚一层，间距恒定。</span></div>
+    <div><b>③ 右下</b><span>同理被右边竖线切平，切口外角倒掉，收在右边线上。</span></div>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>粗边三档</h2><small>只改厚度，角的做法不变</small></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="tag">Weight A</div>
+        <h3>8px</h3>
+        <div class="figure" id="vA"></div>
+        <div class="zooms">
+          <figure><div class="figure" id="vA1"></div><figcaption>左上角</figcaption></figure>
+          <figure><div class="figure" id="vA2"></div><figcaption>右下角</figcaption></figure>
+        </div>
+        <p>克制。粗细对比刚好能看出「不等宽」，但不抢内容。</p>
+      </div>
+      <div class="card">
+        <div class="tag">Weight B</div>
+        <h3>12px</h3>
+        <div class="figure" id="vB"></div>
+        <div class="zooms">
+          <figure><div class="figure" id="vB1"></div><figcaption>左上角</figcaption></figure>
+          <figure><div class="figure" id="vB2"></div><figcaption>右下角</figcaption></figure>
+        </div>
+        <p>中等。切平的那一小段开始有存在感，像一条压边。</p>
+      </div>
+      <div class="card">
+        <div class="tag">Weight C</div>
+        <h3>18px</h3>
+        <div class="figure" id="vC"></div>
+        <div class="zooms">
+          <figure><div class="figure" id="vC1"></div><figcaption>左上角</figcaption></figure>
+          <figure><div class="figure" id="vC2"></div><figcaption>右下角</figcaption></figure>
+        </div>
+        <p>重。左边几乎成了一条实心色条，适合当强调边。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="questions">
+    <b>只问三句</b>
+    <ol>
+      <li>这次「贴线 + 向外长」对不对？左上/右下那种被细线切平再倒外角的样子，是你要的吗？</li>
+      <li>厚度选 8 / 12 / 18 哪个？（或报一个数）</li>
+      <li>粗边跟细框同色，还是用对比色？</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+/* 贴着原线、单侧向外加粗的路径 */
+function attachedPath(X,Y,W,H,R,T,rf){
+  const RIGHT=X+W, BOTTOM=Y+H;
+  const ro=R+T;
+  const dx=Math.sqrt(ro*ro-R*R);
+  const cutTLx=(X+R)-dx;          // 左上切口在外弧上的 x
+  const cutBRy=(BOTTOM-R)+dx;     // 右下切口在外弧上的 y
+  // 左上倒角
+  const dTL=ro-rf;
+  const cxTL=(X+R)-Math.sqrt(dTL*dTL-(Y+rf-(Y+R))*(Y+rf-(Y+R)));
+  const tTLx=(X+R)+ro/dTL*(cxTL-(X+R));
+  const tTLy=(Y+R)+ro/dTL*((Y+rf)-(Y+R));
+  // 右下倒角
+  const cxBR=RIGHT-rf;
+  const cyBR=(BOTTOM-R)+Math.sqrt(dTL*dTL-(cxBR-(RIGHT-R))*(cxBR-(RIGHT-R)));
+  const tBRx=(RIGHT-R)+ro/dTL*((RIGHT-rf)-(RIGHT-R));
+  const tBRy=(BOTTOM-R)+ro/dTL*(cyBR-(BOTTOM-R));
+
+  return `M ${cxTL} ${Y}
+    L ${X+R} ${Y}
+    A ${R} ${R} 0 0 0 ${X} ${Y+R}
+    L ${X} ${BOTTOM-R}
+    A ${R} ${R} 0 0 0 ${X+R} ${BOTTOM}
+    L ${RIGHT-R} ${BOTTOM}
+    A ${R} ${R} 0 0 0 ${RIGHT} ${BOTTOM-R}
+    L ${RIGHT} ${cyBR}
+    A ${rf} ${rf} 0 0 1 ${tBRx} ${tBRy}
+    A ${ro} ${ro} 0 0 1 ${RIGHT-R} ${BOTTOM+T}
+    L ${X+R} ${BOTTOM+T}
+    A ${ro} ${ro} 0 0 1 ${X-T} ${BOTTOM-R}
+    L ${X-T} ${Y+R}
+    A ${ro} ${ro} 0 0 1 ${tTLx} ${tTLy}
+    A ${rf} ${rf} 0 0 1 ${cxTL} ${Y}
+    Z`;
+}
+
+function framePath(X,Y,W,H,R){
+  const RIGHT=X+W, BOTTOM=Y+H;
+  return `M ${X+R} ${Y} H ${RIGHT-R} A ${R} ${R} 0 0 1 ${RIGHT} ${Y+R} V ${BOTTOM-R} A ${R} ${R} 0 0 1 ${RIGHT-R} ${BOTTOM} H ${X+R} A ${R} ${R} 0 0 1 ${X} ${BOTTOM-R} V ${Y+R} A ${R} ${R} 0 0 1 ${X+R} ${Y} Z`;
+}
+
+const SX=100, SY=80, SW=440, SH=260, SR=38;
+
+function svg(viewBox, T, rf){
+  return `<svg viewBox="${viewBox}" role="img" aria-label="贴着原线向外加粗">
+    <rect x="-200" y="-200" width="1200" height="900" fill="#EDE8DD"/>
+    <path d="${attachedPath(SX,SY,SW,SH,SR,T,rf)}" fill="#B55236"/>
+    <path d="${framePath(SX,SY,SW,SH,SR)}" fill="none" stroke="#241F1A" stroke-width="2"/>
+  </svg>`;
+}
+
+[['vA',8,6],['vB',12,9],['vC',18,12]].forEach(function(s){
+  document.getElementById(s[0]).innerHTML = svg('0 0 640 420', s[1], s[2]);
+  document.getElementById(s[0]+'1').innerHTML = svg('62 48 118 118', s[1], s[2]);
+  document.getElementById(s[0]+'2').innerHTML = svg('472 274 118 118', s[1], s[2]);
+});
+
+/* ===== 大图 ===== */
+const HX=150, HY=120, HW=470, HH=270, HR=40, HT=12, HF=9;
+
+document.getElementById('heroFig').innerHTML = `
+<svg viewBox="40 40 720 460" role="img" aria-label="贴着原线向外加粗">
+  <rect x="-100" y="-100" width="1000" height="800" fill="#EDE8DD"/>
+  <path d="${attachedPath(HX,HY,HW,HH,HR,HT,HF)}" fill="#B55236"/>
+  <path d="${framePath(HX,HY,HW,HH,HR)}" fill="none" stroke="#241F1A" stroke-width="2"/>
+  <g stroke="#8C8378" stroke-width="1.1" stroke-dasharray="6 6">
+    <line x1="70" y1="${HY}" x2="700" y2="${HY}"/>
+    <line x1="${HX-HT}" y1="60" x2="${HX-HT}" y2="450"/>
+    <line x1="70" y1="${HY+HH+HT}" x2="700" y2="${HY+HH+HT}"/>
+    <line x1="${HX+HW}" y1="60" x2="${HX+HW}" y2="450"/>
+  </g>
+  <g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6B6358">
+    <text x="74" y="${HY-12}">上边线（细）</text>
+    <text x="${HX-HT-12}" y="310" text-anchor="end" transform="rotate(-90 ${HX-HT-12} 310)">左边外沿</text>
+    <text x="${HX+HW+12}" y="200">右边线（细）</text>
+    <text x="74" y="${HY+HH+HT+22}">下边外沿</text>
+  </g>
+  <g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+    <circle cx="${HX+16}" cy="${HY-34}" r="12" fill="#B55236"/><text x="${HX+16}" y="${HY-30}" fill="#fff">1</text>
+    <circle cx="${HX+HR+22}" cy="${HY+HH+HT+34}" r="12" fill="#B55236"/><text x="${HX+HR+22}" y="${HY+HH+HT+38}" fill="#fff">2</text>
+    <circle cx="${HX+HW-26}" cy="${HY+HH+HT+34}" r="12" fill="#B55236"/><text x="${HX+HW-26}" y="${HY+HH+HT+38}" fill="#fff">3</text>
+  </g>
+</svg>`;
+
+/* ===== 错误示范：悬空 ===== */
+document.getElementById('badFig').innerHTML = `
+<svg viewBox="55 45 470 180" role="img" aria-label="错误示范：粗边悬空">
+  <rect x="-100" y="-100" width="900" height="600" fill="#EDE8DD"/>
+  <path d="${framePath(SX,SY,SW,SH,SR)}" fill="none" stroke="#9A9184" stroke-width="1.6"/>
+  <path d="M 90 210 L 90 118 A 48 48 0 0 1 138 70 L 180 70" fill="none"
+        stroke="#B55236" stroke-width="8" stroke-opacity=".7" stroke-linejoin="round"/>
+  <g stroke="#A23B2A" stroke-width="1.6">
+    <line x1="90" y1="150" x2="100" y2="150"/>
+  </g>
+  <text x="104" y="154" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#A23B2A">有缝 → 悬空</text>
+</svg>`;
+</script>
+</body>
+</html>
